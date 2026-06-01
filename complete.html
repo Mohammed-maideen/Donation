@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Complete - Denotate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--bg-color);">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">denotate</a>
+        </div>
+    </nav>
+
+    <!-- Complete Container -->
+    <div class="complete-container">
+        <div class="checkmark-circle">
+            <i class="fi fi-rr-check"></i>
+        </div>
+        
+        <h1>Thank You!</h1>
+        <p>Thank you for your response. Your application has been successfully submitted. We will contact you soon to confirm the details.</p>
+        
+        <!-- Application Details -->
+        <div class="application-details">
+            <h3>Application Details</h3>
+            <div id="applicationSummary"></div>
+        </div>
+        
+        <!-- Back to Home Button -->
+        <div class="text-center mt-4">
+            <a href="index.html" class="btn-back-to-home">
+                <i class="fi fi-rr-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Display application summary
+        function displayApplicationSummary() {
+            const selectedService = sessionStorage.getItem('selectedService');
+            const serviceDetails = JSON.parse(sessionStorage.getItem('serviceDetails') || '{}');
+            const personalDetails = JSON.parse(sessionStorage.getItem('personalDetails') || '{}');
+            
+            const summary = document.getElementById('applicationSummary');
+            let html = '';
+            
+            // Service
+            if (selectedService) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Service:</span>
+                    <span class="detail-value">${selectedService.charAt(0).toUpperCase() + selectedService.slice(1)}</span>
+                </div>`;
+            }
+            
+            // Service Details
+            if (serviceDetails.medicalCondition) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Medical Condition:</span>
+                    <span class="detail-value">${serviceDetails.medicalCondition}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.hospitalName) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Hospital:</span>
+                    <span class="detail-value">${serviceDetails.hospitalName}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.doctorName) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Doctor:</span>
+                    <span class="detail-value">${serviceDetails.doctorName}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.treatmentType) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Treatment Type:</span>
+                    <span class="detail-value">${serviceDetails.treatmentType}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.urgencyLevel) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Urgency:</span>
+                    <span class="detail-value">${serviceDetails.urgencyLevel}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.estimatedAmount) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Estimated Amount:</span>
+                    <span class="detail-value">₹${serviceDetails.estimatedAmount}</span>
+                </div>`;
+            }
+            
+            if (serviceDetails.familyIncome) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Family Income:</span>
+                    <span class="detail-value">${serviceDetails.familyIncome}</span>
+                </div>`;
+            }
+            
+            // Personal Details
+            if (personalDetails.fullName) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Name:</span>
+                    <span class="detail-value">${personalDetails.fullName}</span>
+                </div>`;
+            }
+            
+            if (personalDetails.age) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Age:</span>
+                    <span class="detail-value">${personalDetails.age}</span>
+                </div>`;
+            }
+            
+            if (personalDetails.phoneNumber) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Phone:</span>
+                    <span class="detail-value">${personalDetails.phoneNumber}</span>
+                </div>`;
+            }
+            
+            if (personalDetails.gender) {
+                html += `<div class="detail-row">
+                    <span class="detail-label">Gender:</span>
+                    <span class="detail-value">${personalDetails.gender}</span>
+                </div>`;
+            }
+            
+            summary.innerHTML = html || '<p class="text-muted">No details available</p>';
+        }
+        
+        // Generate Tracking ID
+        function generateTrackingId() {
+            const timestamp = Date.now();
+            const random = Math.floor(Math.random() * 10000);
+            return 'DN' + timestamp.toString().slice(-8) + random.toString().padStart(4, '0');
+        }
+        
+        // Initialize Tracking (silently - no display)
+        function initializeTracking() {
+            let trackingId = localStorage.getItem('trackingId');
+            let trackingData = localStorage.getItem('trackingData');
+            
+            if (!trackingId) {
+                // Generate new tracking ID
+                trackingId = generateTrackingId();
+                localStorage.setItem('trackingId', trackingId);
+                
+                // Initialize tracking data with status
+                trackingData = {
+                    id: trackingId,
+                    status: 'submitted',
+                    submittedAt: new Date().toISOString(),
+                    steps: {
+                        submitted: { completed: true, date: new Date().toISOString() },
+                        viewed: { completed: false, date: null },
+                        verified: { completed: false, date: null },
+                        completed: { completed: false, date: null }
+                    }
+                };
+                localStorage.setItem('trackingData', JSON.stringify(trackingData));
+            } else {
+                // Update existing tracking data
+                trackingData = JSON.parse(trackingData);
+                if (trackingData.status === 'submitted') {
+                    trackingData.steps.submitted.completed = true;
+                    trackingData.steps.submitted.date = new Date().toISOString();
+                }
+                localStorage.setItem('trackingData', JSON.stringify(trackingData));
+            }
+        }
+        
+        // Call on page load
+        displayApplicationSummary();
+        initializeTracking();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Details - Denotate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--bg-color);">
+    <!-- Modal Header -->
+    <div class="modal-header-custom">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="modal-logo">denotate</a>
+                <button class="btn-close-custom" onclick="window.location.href='index.html'">
+                    <i class="fi fi-rr-cross"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="container mt-4">
+        <div class="progress-steps">
+            <div class="progress-step">
+                <div class="step-circle">1</div>
+                <div class="step-label">Service</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">2</div>
+                <div class="step-label">Details</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle active">3</div>
+                <div class="step-label active">Personal</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">4</div>
+                <div class="step-label">Complete</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container">
+        <h2 class="mb-4" style="color: var(--text-color); font-weight: 700;">Personal Details *</h2>
+        
+        <form id="personalDetailsForm">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age" class="form-label">Age *</label>
+                        <input type="number" class="form-control" id="age" placeholder="Enter age" min="1" max="120" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="aadharNumber" class="form-label">Aadhar Number *</label>
+                        <input type="text" class="form-control" id="aadharNumber" placeholder="12 digit Aadhar number" maxlength="12" pattern="[0-9]{12}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fatherName" class="form-label">Father's Name *</label>
+                        <input type="text" class="form-control" id="fatherName" placeholder="Enter father's full name" required>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="phoneNumber" class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phoneNumber" placeholder="10 digit mobile number" maxlength="10" pattern="[0-9]{10}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender" class="form-label">Gender *</label>
+                        <select class="form-control" id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motherName" class="form-label">Mother's Name *</label>
+                        <input type="text" class="form-control" id="motherName" placeholder="Enter mother's full name" required>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Navigation -->
+            <div class="form-navigation">
+                <a href="service-details.html" class="btn btn-back">
+                    <i class="fi fi-rr-arrow-left"></i> Back
+                </a>
+                <button type="submit" class="btn btn-submit">
+                    Submit Application <i class="fi fi-rr-check"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Pre-fill phone number from sessionStorage
+        const savedPhone = sessionStorage.getItem('phoneNumber');
+        if (savedPhone) {
+            document.getElementById('phoneNumber').value = savedPhone;
+        }
+
+        document.getElementById('personalDetailsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                age: document.getElementById('age').value,
+                aadharNumber: document.getElementById('aadharNumber').value,
+                fatherName: document.getElementById('fatherName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                gender: document.getElementById('gender').value,
+                motherName: document.getElementById('motherName').value
+            };
+            
+            // Store in sessionStorage
+            sessionStorage.setItem('personalDetails', JSON.stringify(formData));
+            
+            // Redirect to complete page
+            window.location.href = 'complete.html';
+        });
+    </script>
+</body>
+</html>
+

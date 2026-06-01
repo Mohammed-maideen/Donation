@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - Denotate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">denotate</a>
+        </div>
+    </nav>
+
+    <!-- OTP Verification -->
+    <div class="otp-container">
+        <h2 class="mb-3" style="color: var(--text-color); font-weight: 700;">Verify Your Phone Number</h2>
+        <p style="color: #666;">We've sent an OTP to <strong id="phoneDisplay"></strong></p>
+        <p class="text-muted small">Enter any 6-digit number to verify (dummy verification)</p>
+        
+        <form id="otpForm">
+            <div class="otp-input-group">
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required>
+            </div>
+            
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary-custom btn-lg">
+                    Verify OTP
+                </button>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="#" id="resendOtp" style="color: var(--primary-color); text-decoration: none;">Resend OTP</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Display phone number
+        const phoneNumber = sessionStorage.getItem('phoneNumber');
+        if (phoneNumber) {
+            document.getElementById('phoneDisplay').textContent = phoneNumber;
+        } else {
+            window.location.href = 'register.html';
+        }
+
+        // OTP input auto-focus
+        const otpInputs = document.querySelectorAll('.otp-input');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                if (this.value && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // OTP Form submission
+        document.getElementById('otpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const otpValues = Array.from(otpInputs).map(input => input.value).join('');
+            
+            // Dummy verification - any 6-digit number works
+            if (otpValues.length === 6 && /^\d+$/.test(otpValues)) {
+                // Redirect to service selection
+                window.location.href = 'service-selection.html';
+            } else {
+                alert('Please enter a valid 6-digit OTP');
+            }
+        });
+
+        // Resend OTP
+        document.getElementById('resendOtp').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('OTP resent! (Dummy: Enter any 6-digit number)');
+            otpInputs.forEach(input => {
+                input.value = '';
+            });
+            otpInputs[0].focus();
+        });
+    </script>
+</body>
+</html>
+

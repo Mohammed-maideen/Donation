@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denotate - Help Children in Need</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-brands/css/uicons-brands.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav" id="stickyNav">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="nav-left">
+                    <a href="tel:+911234567890" class="contact-link">
+                        <i class="fas fa-phone"></i>
+                        <span class="contact-text">+91 123 456 7890</span>
+                    </a>
+                </div>
+                <div class="nav-center">Logo</div>
+                <div class="nav-right">
+                    <div class="language-selector">
+                        <button class="lang-btn active" data-lang="en">ENG</button>
+                        <button class="lang-btn" data-lang="ta">தமிழ்</button>
+                    </div>
+                    <a href="register.html" class="btn-register-nav" id="navRegisterBtn">Register</a>
+                    <a href="#" class="btn-register-nav" id="navLogoutBtn" onclick="handleLogout(event)" style="display: none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div class="hero-carousel">
+        <div class="owl-carousel owl-theme" id="heroCarousel">
+            <div class="item">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&h=400&fit=crop" alt="Elderly Care">
+                    <div class="carousel-caption">
+                        <h2>This winter, help save abandoned elderly mothers from the bitter cold in Vrindavan</h2>
+
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1200&h=400&fit=crop" alt="Children Education">
+                    <div class="carousel-caption">
+                        <h2>Help children get quality education and build a better future</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1920&h=1080&fit=crop&q=90" alt="Medical Help">
+                    <div class="carousel-caption">
+                        <h2>Support children's medical expenses and save lives</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=1200&h=400&fit=crop" alt="Food Support">
+                    <div class="carousel-caption">
+                        <h2>Provide nutritious food for children in need</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&h=400&fit=crop" alt="Marriage Support">
+                    <div class="carousel-caption">
+                        <h2>Help families celebrate their children's special day</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Section (shown when no tracking ID) -->
+        <div class="stats-overlay" id="statsOverlay">
+            <div class="stats-container">
+                <div class="stats-item stats-label">
+                    <span>Fundraise at 0%* platform fee</span>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stats-item">
+                    <div class="stats-icon">
+                        <i class="fas fa-stopwatch"></i>
+                        <span class="rupee-symbol">₹</span>
+                    </div>
+                    <p>Quick Funds Disbursal</p>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stats-item">
+                    <div class="stats-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <p><span class="count-number" data-target="40000">0</span>+ Patients Supported</p>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stats-item">
+                    <div class="stats-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <p><span class="count-number" data-target="2" data-suffix="+ Lakh">0</span> Lives Impacted</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tracking Status Section (replaces stats when tracking ID exists) -->
+        <div class="stats-overlay tracking-status-overlay" id="trackingStatusOverlay" style="display: none;">
+            <div class="tracking-status-container">
+                <div class="tracking-timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-steps">
+                        <div class="timeline-step" id="step-submitted">
+                            <div class="step-circle">
+                                <span class="step-number">1</span>
+                            </div>
+                            <div class="step-label">
+                                <span class="step-title-timeline">App Submitted</span>
+                                <span class="step-date-timeline" id="date-submitted"></span>
+                            </div>
+                        </div>
+                        <div class="timeline-step" id="step-viewed">
+                            <div class="step-circle">
+                                <span class="step-number">2</span>
+                            </div>
+                            <div class="step-label">
+                                <span class="step-title-timeline">Viewer Visited App</span>
+                                <span class="step-date-timeline" id="date-viewed"></span>
+                            </div>
+                        </div>
+                        <div class="timeline-step" id="step-verified">
+                            <div class="step-circle">
+                                <span class="step-number">3</span>
+                            </div>
+                            <div class="step-label">
+                                <span class="step-title-timeline">Verify Process</span>
+                                <span class="step-date-timeline" id="date-verified"></span>
+                            </div>
+                        </div>
+                        <div class="timeline-step" id="step-completed">
+                            <div class="step-circle">
+                                <span class="step-number">4</span>
+                            </div>
+                            <div class="step-label">
+                                <span class="step-title-timeline">Completed</span>
+                                <span class="step-date-timeline" id="date-completed"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trusted Platform Section -->
+    <section class="platform section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="mb-3" style="font-size: 2rem; font-weight: 700; color: #02a95c;">denotate</h1>
+                    <h2>India's most trusted online donation platform</h2>
+                    <div class="stat-box mt-4">
+                        <h3>1.6M+</h3>
+                        <p>Donations</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="mt-4 mt-lg-0">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop" alt="Community Impact" class="img-fluid rounded">
+                        <h2 class="mt-4">Witness the positive change we've made!</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Category Cards Section -->
+     <section class="section section-pink">
+        <div class="container">
+            <h2 class="text-center mb-3">Our Donation Categories</h2>
+            <p class="text-center mb-5 positive-relative" style="color: #666; max-width: 800px; margin: 0 auto;">Choose a category to start your fundraising journey. Click on any category below to register and begin raising funds for your cause.</p>
+            <span class="Arrow-01"><img src="images/Arrow-01.png" alt="vector-img" class="img-fluid"></span>
+            <div class="row g-1">
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>MEDICAL</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fas fa-cross"></i>
+                            <h3>MEMORIAL</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fi fi-rr-baby"></i>
+                            <h3>CHILDREN</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fi fi-rr-graduation-cap"></i>
+                            <h3>EDUCATION</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fi fi-rr-paw"></i>
+                            <h3>ANIMAL</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <a href="register.html" class="category-card-link">
+                        <div class="category-card">
+                            <i class="fi fi-rr-hand-holding-heart"></i>
+                            <h3>OTHERS</h3>
+                            <div class="category-line"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundraiser Section -->
+    <section class="fundraiser-section section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="fundraiser-content">
+                        <h2 class="fundraiser-headline">You can start a fundraiser if you need support for:</h2>
+                        <ul class="fundraiser-list">
+                            <li>Education for children or students</li>
+                            <li>Marriage expenses</li>
+                            <li>Medical treatment and emergencies</li>
+                            <li>Food, shelter, and daily necessities</li>
+                            <li>Support for parentless or underprivileged individuals</li>
+                        </ul>
+                        <p class="fundraiser-description">When savings are limited and other support options are not enough, online fundraising helps you receive timely assistance from donors and well-wishers.</p>
+                        <a href="register.html" class="btn-callback">GET A CALLBACK</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="fundraiser-image-wrapper">
+                        <img src="images/imgx.png.webp" alt="fundrising" class="fundraiser-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section section">
+        <div class="container">
+            <h2 class="faq-title">FAQ's</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is Denotate?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Denotate is India's most trusted online donation platform that helps children in need with medical expenses, education, food, and marriage funds. We provide a quick and easy way to raise money through donations from across India for social, medical, personal, or creative causes. Our platform connects donors with those who need support for medical treatments (like cancer care, transplants, rare diseases, accident injuries), education, food, shelter, and other essential needs. <a href="register.html" class="faq-link">Start a fundraiser here</a></p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is online donation legal in India?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, online donation and fundraising is completely legal in India. Denotate operates in compliance with all Indian laws and regulations. We ensure transparency and security in all transactions, and all donations are processed through secure payment gateways.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How much does it cost to raise funds on Denotate?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Denotate offers fundraising at 0%* platform fee, meaning you can raise funds without any platform charges. There may be minimal payment gateway processing fees, but we strive to keep costs as low as possible so that maximum funds reach those in need.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do we need to return the funds raised on donation-based platforms?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, you do not need to return the funds raised on Denotate. Since we operate on a donation-based model, all contributions are gifts from donors and do not need to be repaid. The funds are yours to use for the stated purpose of your fundraiser.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What do I need to start a fundraiser on Denotate?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To start a fundraiser on Denotate, you need to register with your phone number, provide basic information about the cause, upload relevant documents (medical reports, identity proof, etc.), and share your story. Our team will guide you through the process to ensure your fundraiser is set up successfully.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>When will I receive the raised funds?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Funds are typically disbursed quickly after verification. We offer quick funds disbursal to ensure timely assistance. The exact timeline depends on the completion of verification and documentation, but we prioritize urgent medical and emergency cases for faster processing.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What makes me ineligible to raise money online on donation platforms?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You may be ineligible if you provide false information, fail to provide required documentation, use funds for purposes other than stated, violate our terms of service, or engage in fraudulent activities. We have strict verification processes to ensure all fundraisers are legitimate and funds are used appropriately.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Who should I contact if I have more questions about online fundraising?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you have more questions about online fundraising, you can contact our support team at <a href="tel:+911234567890" class="faq-link">+91 123 456 7890</a> or reach out through our support channels. Our team is available to help you with registration, fundraising guidance, and any other queries you may have.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4 mb-4 mb-md-0">
+                    <div class="footer-col">
+                        <h5>Logo</h5>
+                        <p>A trusted fund management platform dedicated to transparent and secure fundraising for children's medical expenses, education, food, and marriage funds. We ensure every donation reaches those in need with complete accountability and trust.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-md-0">
+                    <div class="footer-col">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Our Impact</a></li>
+                            <li><a href="#">How It Works</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-md-0">
+                    <div class="footer-col">
+                        <h5>Contact</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#">Support</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-4 mb-4 mb-md-0">
+                    <div class="footer-col">
+                        <div class="footer-contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon-wrapper">
+                                    <i class="fi fi-rr-phone-call"></i>
+                                </div>
+                                <a href="tel:+911234567890">+91 123 456 7890</a>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon-wrapper">
+                                    <i class="fi fi-rr-envelope"></i>
+                                </div>
+                                <a href="mailto:support@denotate.com">support@denotate.com</a>
+                            </div>
+                        </div>
+                        <div class="footer-social-icons mt-4">
+                            <a href="#" class="social-icon" aria-label="Facebook">
+                                <i class="fi fi-brands-facebook"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Instagram">
+                                <i class="fi fi-brands-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Twitter">
+                                <i class="fi fi-brands-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p class="footer-copyright">&copy; <span id="copyright-year"></span> denotate. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <div class="logout-modal-header">
+                <h3>Logout Confirmation</h3>
+            </div>
+            <div class="logout-modal-body">
+                <p>Are you sure you want to log out?</p>
+            </div>
+            <div class="logout-modal-footer">
+                <button id="logoutCancelBtn" class="btn-logout-cancel">No</button>
+                <button id="logoutConfirmBtn" class="btn-logout-confirm">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('#heroCarousel').owlCarousel({
+                loop: true,
+                margin: 0,
+                nav: true,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                items: 1,
+                navText: [
+                    '<i class="fi fi-rr-arrow-left"></i>',
+                    '<i class="fi fi-rr-arrow-right"></i>'
+                ]
+            });
+            
+            // Initialize Tracking Status
+            initializeTrackingStatus();
+            
+            // Initialize Logout Modal
+            initializeLogoutModal();
+        });
+        
+        // Update Navigation Button
+        function updateNavigationButton() {
+            const trackingId = localStorage.getItem('trackingId');
+            const registerBtn = document.getElementById('navRegisterBtn');
+            const logoutBtn = document.getElementById('navLogoutBtn');
+            
+            if (trackingId) {
+                // User is registered, show logout button
+                if (registerBtn) registerBtn.style.display = 'none';
+                if (logoutBtn) logoutBtn.style.display = 'inline-block';
+            } else {
+                // User is not registered, show register button
+                if (registerBtn) registerBtn.style.display = 'inline-block';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            }
+        }
+        
+        // Handle Logout
+        function handleLogout(event) {
+            event.preventDefault();
+            
+            // Show logout confirmation modal
+            const logoutModal = document.getElementById('logoutModal');
+            if (logoutModal) {
+                logoutModal.style.display = 'flex';
+            }
+        }
+        
+        // Confirm Logout
+        function confirmLogout() {
+            // Clear tracking data
+            localStorage.removeItem('trackingId');
+            localStorage.removeItem('trackingData');
+            
+            // Clear session storage
+            sessionStorage.clear();
+            
+            // Update navigation
+            updateNavigationButton();
+            
+            // Hide tracking overlay and show stats
+            const statsOverlay = document.getElementById('statsOverlay');
+            const trackingOverlay = document.getElementById('trackingStatusOverlay');
+            if (statsOverlay) statsOverlay.style.display = 'block';
+            if (trackingOverlay) trackingOverlay.style.display = 'none';
+            
+            // Hide modal
+            const logoutModal = document.getElementById('logoutModal');
+            if (logoutModal) {
+                logoutModal.style.display = 'none';
+            }
+            
+            // Reload page to reset everything
+            window.location.reload();
+        }
+        
+        // Cancel Logout
+        function cancelLogout() {
+            const logoutModal = document.getElementById('logoutModal');
+            if (logoutModal) {
+                logoutModal.style.display = 'none';
+            }
+        }
+        
+        // Initialize logout modal event listeners
+        function initializeLogoutModal() {
+            const logoutConfirmBtn = document.getElementById('logoutConfirmBtn');
+            const logoutCancelBtn = document.getElementById('logoutCancelBtn');
+            const logoutModal = document.getElementById('logoutModal');
+            
+            if (logoutConfirmBtn) {
+                logoutConfirmBtn.addEventListener('click', confirmLogout);
+            }
+            
+            if (logoutCancelBtn) {
+                logoutCancelBtn.addEventListener('click', cancelLogout);
+            }
+            
+            // Close modal when clicking outside
+            if (logoutModal) {
+                logoutModal.addEventListener('click', function(e) {
+                    if (e.target === logoutModal) {
+                        cancelLogout();
+                    }
+                });
+            }
+        }
+        
+        // Initialize Tracking Status Display
+        function initializeTrackingStatus() {
+            const trackingId = localStorage.getItem('trackingId');
+            const trackingData = localStorage.getItem('trackingData');
+            
+            // Update navigation button first
+            updateNavigationButton();
+            
+            if (trackingId && trackingData) {
+                const data = JSON.parse(trackingData);
+                const statsOverlay = document.getElementById('statsOverlay');
+                const trackingOverlay = document.getElementById('trackingStatusOverlay');
+                
+                // Hide stats overlay and show tracking overlay
+                if (statsOverlay) statsOverlay.style.display = 'none';
+                if (trackingOverlay) {
+                    trackingOverlay.style.display = 'block';
+                }
+                
+                // Reset to only show "submitted" status on refresh
+                data.status = 'submitted';
+                data.steps.submitted.completed = true;
+                if (!data.steps.submitted.date) {
+                    data.steps.submitted.date = new Date().toISOString();
+                }
+                data.steps.viewed.completed = false;
+                data.steps.viewed.date = null;
+                data.steps.verified.completed = false;
+                data.steps.verified.date = null;
+                data.steps.completed.completed = false;
+                data.steps.completed.date = null;
+                
+                // Save reset data to localStorage
+                localStorage.setItem('trackingData', JSON.stringify(data));
+                
+                // Update steps based on status
+                updateTrackingSteps(data);
+            } else {
+                // Show stats overlay if no tracking ID
+                const statsOverlay = document.getElementById('statsOverlay');
+                const trackingOverlay = document.getElementById('trackingStatusOverlay');
+                if (statsOverlay) statsOverlay.style.display = 'block';
+                if (trackingOverlay) trackingOverlay.style.display = 'none';
+            }
+        }
+        
+        // Update Tracking Steps Display
+        function updateTrackingSteps(data) {
+            const steps = ['submitted', 'viewed', 'verified', 'completed'];
+            const timelineLine = document.querySelector('.timeline-line');
+            
+            steps.forEach((step, index) => {
+                const stepElement = document.getElementById(`step-${step}`);
+                const dateElement = document.getElementById(`date-${step}`);
+                const stepData = data.steps[step];
+                
+                if (stepElement) {
+                    // Remove all classes first
+                    stepElement.classList.remove('completed', 'active');
+                    
+                    if (stepData.completed) {
+                        stepElement.classList.add('completed');
+                        if (stepData.date && dateElement) {
+                            const date = new Date(stepData.date);
+                            dateElement.textContent = date.toLocaleDateString('en-IN', { 
+                                day: 'numeric', 
+                                month: 'short', 
+                                year: 'numeric' 
+                            });
+                        }
+                    } else {
+                        if (dateElement) {
+                            dateElement.textContent = 'Pending';
+                        }
+                    }
+                    
+                    // Add active class to current step (first incomplete step after completed ones)
+                    if (index > 0) {
+                        const prevStep = steps[index - 1];
+                        if (data.steps[prevStep].completed && !stepData.completed) {
+                            stepElement.classList.add('active');
+                        }
+                    }
+                }
+            });
+            
+            // Update timeline line color for completed steps
+            if (timelineLine) {
+                const completedCount = steps.filter(step => data.steps[step].completed).length;
+                if (completedCount > 0) {
+                    // Calculate percentage: when 1 step is completed, show ~25% (1/4), when 2 steps, show ~50% (2/4), etc.
+                    const percentage = (completedCount / steps.length) * 100;
+                    timelineLine.style.background = `linear-gradient(to right, #02a95c 0%, #02a95c ${percentage}%, #e0e0e0 ${percentage}%, #e0e0e0 100%)`;
+                } else {
+                    // No steps completed, show all gray
+                    timelineLine.style.background = '#e0e0e0';
+                }
+            }
+        }
+        
+        // Simulate step progression (for demo - can be removed in production)
+        function simulateStepProgression() {
+            const trackingData = localStorage.getItem('trackingData');
+            if (trackingData) {
+                const data = JSON.parse(trackingData);
+                const currentStatus = data.status;
+                
+                // Auto-progress steps for demo (remove in production)
+                // This simulates the verification and completion process
+                if (currentStatus === 'viewed' && !data.steps.verified.completed) {
+                    // Simulate verification after 5 seconds
+                    setTimeout(() => {
+                        data.steps.verified.completed = true;
+                        data.steps.verified.date = new Date().toISOString();
+                        data.status = 'verified';
+                        localStorage.setItem('trackingData', JSON.stringify(data));
+                        updateTrackingSteps(data);
+                    }, 5000);
+                }
+                
+                if (currentStatus === 'verified' && !data.steps.completed.completed) {
+                    // Simulate completion after 10 seconds
+                    setTimeout(() => {
+                        data.steps.completed.completed = true;
+                        data.steps.completed.date = new Date().toISOString();
+                        data.status = 'completed';
+                        localStorage.setItem('trackingData', JSON.stringify(data));
+                        updateTrackingSteps(data);
+                    }, 10000);
+                }
+            }
+        }
+        
+        // Make functions available globally
+        window.initializeTrackingStatus = initializeTrackingStatus;
+        window.handleLogout = handleLogout;
+        window.updateNavigationButton = updateNavigationButton;
+    </script>
+</body>
+</html>
+

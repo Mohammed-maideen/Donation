@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details - Denotate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--bg-color);">
+    <!-- Modal Header -->
+    <div class="modal-header-custom">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="modal-logo">denotate</a>
+                <button class="btn-close-custom" onclick="window.location.href='index.html'">
+                    <i class="fi fi-rr-cross"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="container mt-4">
+        <div class="progress-steps">
+            <div class="progress-step">
+                <div class="step-circle">1</div>
+                <div class="step-label">Service</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle active">2</div>
+                <div class="step-label active">Details</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">3</div>
+                <div class="step-label">Personal</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">4</div>
+                <div class="step-label">Complete</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container" style="max-height: 80vh; overflow-y: auto;">
+        <h2 class="mb-4" style="color: var(--text-color); font-weight: 700;">Service Details *</h2>
+        
+        <form id="serviceDetailsForm">
+            <!-- Service Details Section - Dynamic based on service type -->
+            <div class="mb-4" id="serviceDetailsSection">
+                <!-- Dynamic fields will be inserted here -->
+            </div>
+            
+            <!-- Financial Background Section -->
+            <div class="mb-4">
+                <h4 class="mb-3" style="color: var(--text-color); font-weight: 600;">Financial Background</h4>
+                
+                <div class="form-group">
+                    <label for="familyIncome" class="form-label">Family Annual Income *</label>
+                    <select class="form-control" id="familyIncome" required>
+                        <option value="">Select income range</option>
+                        <option value="Below 1 Lakh">Below 1 Lakh</option>
+                        <option value="1 Lakh - 2 Lakhs">1 Lakh - 2 Lakhs</option>
+                        <option value="2 Lakhs - 5 Lakhs">2 Lakhs - 5 Lakhs</option>
+                        <option value="5 Lakhs - 10 Lakhs">5 Lakhs - 10 Lakhs</option>
+                        <option value="Above 10 Lakhs">Above 10 Lakhs</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="numberOfDependents" class="form-label">Number of Dependents *</label>
+                    <input type="number" class="form-control" id="numberOfDependents" placeholder="Enter number of dependents" min="0" required>
+                </div>
+            </div>
+            
+            <!-- Form Navigation -->
+            <div class="form-navigation">
+                <a href="service-selection.html" class="btn btn-back">
+                    <i class="fi fi-rr-arrow-left"></i> Back
+                </a>
+                <button type="submit" class="btn btn-next">
+                    Next <i class="fi fi-rr-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Service-specific field configurations
+        const serviceFields = {
+            'marriage': [
+                { id: 'weddingDate', label: 'Wedding Date *', type: 'date', placeholder: 'Select wedding date', required: true },
+                { id: 'venueName', label: 'Venue Name *', type: 'text', placeholder: 'Enter venue name', required: true },
+                { id: 'venueLocation', label: 'Venue Location *', type: 'text', placeholder: 'Enter venue location', required: true },
+                { id: 'numberOfGuests', label: 'Expected Number of Guests *', type: 'number', placeholder: 'Enter number of guests', min: 0, required: true },
+                { id: 'marriageType', label: 'Marriage Type *', type: 'select', options: ['Traditional', 'Modern', 'Court Marriage', 'Religious Ceremony', 'Other'], required: true }
+            ],
+            'medical': [
+                { id: 'medicalCondition', label: 'Medical Condition *', type: 'text', placeholder: 'Enter medical condition', required: true },
+                { id: 'hospitalName', label: 'Hospital Name *', type: 'text', placeholder: 'Enter hospital name', required: true },
+                { id: 'doctorName', label: 'Doctor Name *', type: 'text', placeholder: 'Enter doctor name', required: true },
+                { id: 'treatmentType', label: 'Treatment Type *', type: 'select', options: ['Medication', 'Surgery', 'Therapy', 'Diagnosis', 'Other'], required: true }
+            ],
+            'memorial': [
+                { id: 'deceasedName', label: 'Deceased Name *', type: 'text', placeholder: 'Enter deceased name', required: true },
+                { id: 'relationship', label: 'Relationship *', type: 'text', placeholder: 'Enter relationship', required: true },
+                { id: 'funeralDate', label: 'Funeral/Memorial Date *', type: 'date', placeholder: 'Select date', required: true },
+                { id: 'memorialLocation', label: 'Memorial Location *', type: 'text', placeholder: 'Enter memorial location', required: true },
+                { id: 'memorialType', label: 'Memorial Type *', type: 'select', options: ['Funeral Service', 'Memorial Service', 'Cremation', 'Burial', 'Other'], required: true }
+            ],
+            'children': [
+                { id: 'childName', label: 'Child Name *', type: 'text', placeholder: 'Enter child name', required: true },
+                { id: 'childAge', label: 'Child Age *', type: 'number', placeholder: 'Enter age', min: 0, max: 18, required: true },
+                { id: 'schoolName', label: 'School Name', type: 'text', placeholder: 'Enter school name', required: false },
+                { id: 'grade', label: 'Grade/Class', type: 'text', placeholder: 'Enter grade/class', required: false },
+                { id: 'childNeeds', label: 'Type of Support Needed *', type: 'select', options: ['Education', 'Healthcare', 'Nutrition', 'Clothing', 'Other'], required: true }
+            ],
+            'education': [
+                { id: 'institutionName', label: 'Institution Name *', type: 'text', placeholder: 'Enter school/college name', required: true },
+                { id: 'courseName', label: 'Course/Program *', type: 'text', placeholder: 'Enter course name', required: true },
+                { id: 'academicYear', label: 'Academic Year *', type: 'text', placeholder: 'e.g., 2024-2025', required: true },
+                { id: 'educationLevel', label: 'Education Level *', type: 'select', options: ['School', 'Undergraduate', 'Postgraduate', 'Vocational', 'Other'], required: true },
+                { id: 'studentName', label: 'Student Name *', type: 'text', placeholder: 'Enter student name', required: true }
+            ],
+            'animal': [
+                { id: 'petName', label: 'Pet Name *', type: 'text', placeholder: 'Enter pet name', required: true },
+                { id: 'petType', label: 'Pet Type *', type: 'select', options: ['Dog', 'Cat', 'Bird', 'Other'], required: true },
+                { id: 'veterinaryClinic', label: 'Veterinary Clinic *', type: 'text', placeholder: 'Enter clinic name', required: true },
+                { id: 'veterinarianName', label: 'Veterinarian Name *', type: 'text', placeholder: 'Enter veterinarian name', required: true },
+                { id: 'animalCondition', label: 'Condition/Treatment *', type: 'text', placeholder: 'Enter condition or treatment needed', required: true }
+            ]
+        };
+
+        // Function to generate form fields based on service type
+        function generateServiceFields(serviceType) {
+            const section = document.getElementById('serviceDetailsSection');
+            const fields = serviceFields[serviceType] || [];
+            
+            let html = '<h4 class="mb-3" style="color: var(--text-color); font-weight: 600;">Service Details *</h4>';
+            
+            fields.forEach(field => {
+                if (field.type === 'select') {
+                    html += `
+                        <div class="form-group">
+                            <label for="${field.id}" class="form-label">${field.label}</label>
+                            <select class="form-control" id="${field.id}" ${field.required ? 'required' : ''}>
+                                <option value="">Select ${field.label.replace(' *', '')}</option>
+                                ${field.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="form-group">
+                            <label for="${field.id}" class="form-label">${field.label}</label>
+                            <input type="${field.type}" class="form-control" id="${field.id}" 
+                                   placeholder="${field.placeholder}" 
+                                   ${field.min ? `min="${field.min}"` : ''} 
+                                   ${field.max ? `max="${field.max}"` : ''} 
+                                   ${field.required ? 'required' : ''}>
+                        </div>
+                    `;
+                }
+            });
+            
+            // Common fields for all services
+            html += `
+                <div class="form-group">
+                    <label for="estimatedAmount" class="form-label">Estimated Amount Needed (₹) *</label>
+                    <input type="number" class="form-control" id="estimatedAmount" placeholder="Enter amount" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgencyLevel" class="form-label">Urgency Level *</label>
+                    <select class="form-control" id="urgencyLevel" required>
+                        <option value="">Select urgency level</option>
+                        <option value="Very Urgent (Within 1 week)">Very Urgent (Within 1 week)</option>
+                        <option value="Urgent (Within 1 month)">Urgent (Within 1 month)</option>
+                        <option value="Moderate (Within 3 months)">Moderate (Within 3 months)</option>
+                        <option value="Low (More than 3 months)">Low (More than 3 months)</option>
+                    </select>
+                </div>
+            `;
+            
+            section.innerHTML = html;
+        }
+
+        // Load service type and generate fields on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const selectedService = sessionStorage.getItem('selectedService');
+            if (selectedService && serviceFields[selectedService]) {
+                generateServiceFields(selectedService);
+            } else {
+                // Redirect back if no service selected
+                alert('Please select a service type first');
+                window.location.href = 'service-selection.html';
+            }
+        });
+
+        // Form submission
+        document.getElementById('serviceDetailsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const selectedService = sessionStorage.getItem('selectedService');
+            const fields = serviceFields[selectedService] || [];
+            
+            // Collect form data dynamically
+            const formData = {
+                serviceType: selectedService
+            };
+            
+            // Collect service-specific fields
+            fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (element) {
+                    formData[field.id] = element.value;
+                }
+            });
+            
+            // Collect common fields
+            formData.estimatedAmount = document.getElementById('estimatedAmount').value;
+            formData.urgencyLevel = document.getElementById('urgencyLevel').value;
+            formData.familyIncome = document.getElementById('familyIncome').value;
+            formData.numberOfDependents = document.getElementById('numberOfDependents').value;
+            
+            // Store in sessionStorage
+            sessionStorage.setItem('serviceDetails', JSON.stringify(formData));
+            
+            // Redirect to personal details
+            window.location.href = 'personal-details.html';
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Service - Denotate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flaticon -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--bg-color);">
+    <!-- Modal Header -->
+    <div class="modal-header-custom">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="modal-logo">denotate</a>
+                <a href="index.html" class="btn btn-primary-custom">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="container mt-4">
+        <div class="progress-steps">
+            <div class="progress-step">
+                <div class="step-circle active">1</div>
+                <div class="step-label active">Service</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">2</div>
+                <div class="step-label">Details</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">3</div>
+                <div class="step-label">Personal</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle">4</div>
+                <div class="step-label">Complete</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Selection Container -->
+    <div class="service-selection-container">
+        <div class="row g-0">
+            <!-- Left Side - Image -->
+            <div class="col-lg-6 service-image-section">
+                <img id="serviceImage" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=500&fit=crop" alt="Service Image" class="img-fluid">
+            </div>
+            
+            <!-- Right Side - Service Cards -->
+            <div class="col-lg-6 service-form-section">
+                <h2 class="mb-4" style="color: var(--text-color); font-weight: 700;">Select Service Type *</h2>
+                <p class="text-muted mb-4">Select Service Type *</p>
+                
+                <form id="serviceForm">
+                    <div class="service-cards-grid">
+                        <!-- Marriage Card -->
+                        <div class="service-card" onclick="selectService('marriage', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="marriage" id="marriage" class="mt-1">
+                                <div>
+                                    <h4>Marriage</h4>
+                                    <p>Financial assistance for marriage expenses including wedding ceremonies, venue, and related costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Medical Card -->
+                        <div class="service-card" onclick="selectService('medical', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="medical" id="medical" class="mt-1">
+                                <div>
+                                    <h4>Medical</h4>
+                                    <p>Support for medical expenses including treatment, hospitalization, and healthcare-related costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Memorial Card -->
+                        <div class="service-card" onclick="selectService('memorial', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="memorial" id="memorial" class="mt-1">
+                                <div>
+                                    <h4>Memorial</h4>
+                                    <p>Financial assistance for memorial services, funeral expenses, and related costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Children Card -->
+                        <div class="service-card" onclick="selectService('children', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="children" id="children" class="mt-1">
+                                <div>
+                                    <h4>Children</h4>
+                                    <p>Support for children's needs including childcare, development programs, and related expenses.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Education Card -->
+                        <div class="service-card" onclick="selectService('education', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="education" id="education" class="mt-1">
+                                <div>
+                                    <h4>Education</h4>
+                                    <p>Financial assistance for educational expenses including tuition fees, books, hostel, and other academic costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Animal Card -->
+                        <div class="service-card" onclick="selectService('animal', this)">
+                            <div class="d-flex align-items-start">
+                                <input type="checkbox" name="service" value="animal" id="animal" class="mt-1">
+                                <div>
+                                    <h4>Animal</h4>
+                                    <p>Financial assistance for animal care including veterinary expenses, treatment, and related costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <a href="index.html" class="btn btn-back">
+                            <i class="fi fi-rr-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-next">
+                            Next <i class="fi fi-rr-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/911234567890" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <img src="images/TOP.png" alt="Scroll to top">
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Image mapping for each service type
+        const serviceImages = {
+            'marriage': 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=500&fit=crop',
+            'medical': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=500&fit=crop',
+            'memorial': 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600&h=500&fit=crop',
+            'children': 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=500&fit=crop',
+            'education': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=500&fit=crop',
+            'animal': 'https://images.unsplash.com/photo-1551717743-49959800b1f6?w=600&h=500&fit=crop'
+        };
+
+        function selectService(serviceType, cardElement) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[name="service"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Select the clicked service
+            const checkbox = document.getElementById(serviceType);
+            checkbox.checked = true;
+            cardElement.classList.add('selected');
+            
+            // Change the image based on selected service
+            const serviceImage = document.getElementById('serviceImage');
+            if (serviceImages[serviceType]) {
+                serviceImage.src = serviceImages[serviceType];
+                serviceImage.alt = serviceType.charAt(0).toUpperCase() + serviceType.slice(1) + ' Service';
+            }
+        }
+
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const selectedService = document.querySelector('input[name="service"]:checked');
+            
+            if (selectedService) {
+                // Store selected service
+                sessionStorage.setItem('selectedService', selectedService.value);
+                // Redirect to service details
+                window.location.href = 'service-details.html';
+            } else {
+                alert('Please select a service type');
+            }
+        });
+    </script>
+</body>
+</html>
+
